@@ -6,6 +6,11 @@ single-instance MSIX app.
 
 One click. Survives auto-updates. Doesn't touch your normal install.
 
+> ### 🛍️ Prefer a 1-click app with a GUI and automatic updates?
+> This repo is the DIY script route. The same author ships a polished, **free** app on the
+> Microsoft Store — dashboard, color-coded instances, setup wizard, instance updater:
+> **[Multi Instance for Claude Desktop → Microsoft Store](https://apps.microsoft.com/detail/9ng247tj47p0)**
+
 ---
 
 ## Why this is needed
