@@ -15,6 +15,16 @@ One click. Survives auto-updates. Doesn't touch your normal install.
 > Everything above, plus an optional per-instance AI engine (your own API key), per-instance
 > CoWork workspaces, and a background guardian that keeps everything working across app updates.
 
+>
+> | | This script | Free app | Pro |
+> |---|---|---|---|
+> | Multiple isolated instances | ✅ | ✅ | ✅ |
+> | GUI dashboard & color-coded shortcuts | — | ✅ | ✅ |
+> | Survives Claude auto-updates | re-run script | ✅ | ✅ automatic (guardian) |
+> | Separate account/session per instance | ✅ | ✅ | ✅ |
+> | Per-instance AI engine (your own key) | — | — | ✅ |
+> | Per-instance CoWork workspace | — | — | ✅ |
+
 ---
 
 ## Why this is needed
