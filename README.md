@@ -15,6 +15,8 @@ One click. Survives auto-updates. Doesn't touch your normal install.
 > Everything above, plus an optional per-instance AI engine (your own API key), per-instance
 > CoWork workspaces, and a background guardian that keeps everything working across app updates.
 
+> 🖥️ Product page with screenshots of it running: **[sypnose.cloud/multi-instance](https://sypnose.cloud/multi-instance)**
+
 >
 > | | This script | Free app | Pro |
 > |---|---|---|---|
