@@ -73,9 +73,14 @@ Get-CimInstance Win32_Process -Filter "Name='Claude.exe'" -ErrorAction SilentlyC
     ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
 Start-Sleep -Seconds 1
 
-robocopy $srcApp $PortableDir /MIR /NFL /NDL /NJH /NJS /NC /NS | Out-Null
+robocopy $srcApp $PortableDir /MIR /XJ /R:2 /W:2 /NFL /NDL /NJH /NJS /NC /NS | Out-Null
 $exe = Join-Path $PortableDir "Claude.exe"
-if (-not (Test-Path $exe)) { Write-Err "Copy failed (no $exe)."; pause; exit 1 }
+if (-not (Test-Path $exe)) {
+    Write-Err "Copy failed (no $exe)."
+    Write-Err "Robocopy exit code: $LASTEXITCODE (8+ means a file couldn't be read/written)."
+    Write-Err "Make sure this window is running AS ADMINISTRATOR and no Claude window is open."
+    pause; exit 1
+}
 $ver = (Get-Item $exe).VersionInfo.ProductVersion
 Write-Ok "Copied. Portable version: $ver"
 
