@@ -1,31 +1,46 @@
 # Claude Desktop Multi-Instance (Windows)
 
 Run **multiple Claude Desktop instances side by side on Windows**, each with its
-own account, MCP servers, and settings — even though Claude ships as a
-single-instance MSIX app.
+own account, settings and color — even though Claude ships as a single-instance MSIX app.
 
-One click. Survives auto-updates. Doesn't touch your normal install.
+## The app: Multi Instance Pro
 
-> ### 🛍️ Prefer a 1-click app with a GUI? Two Store apps by the same author:
->
-> **[Multi Instance for Claude Desktop (free) → Microsoft Store](https://apps.microsoft.com/detail/9ng247tj47p0?cid=github-readme-free)**
-> Dashboard, color-coded instances, setup wizard, instance updater.
->
-> **[Multi Instance Pro (paid) → Microsoft Store](https://apps.microsoft.com/detail/9n3x1fsclmwk?cid=github-readme-pro)**
-> Everything above, plus an optional per-instance AI engine (your own API key), per-instance
-> CoWork workspaces, and a background guardian that keeps everything working across app updates.
+This repo started as the manual script (kept below for reference). The same
+approach now ships as a Windows app that does it for you: **Multi Instance Pro**,
+on the Microsoft Store.
 
-> 🖥️ Product page with screenshots of it running: **[sypnose.cloud/multi-instance](https://sypnose.cloud/multi-instance)**
+**[Multi Instance Pro → Microsoft Store](https://apps.microsoft.com/detail/9n3x1fsclmwk?cid=github-readme-pro)**
 
->
-> | | This script | Free app | Pro |
-> |---|---|---|---|
-> | Multiple isolated instances | ✅ | ✅ | ✅ |
-> | GUI dashboard & color-coded shortcuts | — | ✅ | ✅ |
-> | Survives Claude auto-updates | re-run script | ✅ | ✅ automatic (guardian) |
-> | Separate account/session per instance | ✅ | ✅ | ✅ |
-> | Per-instance AI engine (your own key) | — | — | ✅ |
-> | Per-instance CoWork workspace | — | — | ✅ |
+- **One instance per account, side by side.** Each instance has its own sign-in,
+  session, profile and color, and opens from its own desktop shortcut. No signing
+  out to switch.
+- **Keeps working across Claude updates.** A background guardian keeps every
+  instance and shortcut working when Claude Desktop updates itself.
+- **Your existing install is never modified.** Instances run as isolated copies
+  alongside your normal Claude Desktop.
+- **A different AI engine per instance (optional).** Use your own key with Z.AI,
+  Moonshot, DeepSeek, OpenRouter, OpenAI or a local Ollama server, or keep your
+  Claude account.
+- **Sandboxes, chat finder and backup.** Keep each project's files, chats and
+  settings separate, search every Claude Code chat on the PC, and back up a
+  sandbox to a private GitHub repo to restore it on another computer.
+
+One-time purchase. Not affiliated with Anthropic.
+
+Product page with screenshots of it running: **[sypnose.cloud/multi-instance](https://sypnose.cloud/multi-instance)**
+
+---
+
+## The manual script in this repo (as-is)
+
+`INSTALL.cmd` and `scripts/install.ps1` are the original do-it-yourself version:
+they copy Claude Desktop to a folder outside `WindowsApps` and create one shortcut
+per profile. The script was last updated in May 2026 and is not maintained. Claude
+Desktop has changed since then, and it has known problems with current builds (see
+the open issues: package detection [#3], Claude Code's config folder [#1], the
+installer hanging [#2] and file writes in connected folders [#4]).
+
+It is kept for reference. If you just want it to work, use the app above.
 
 ---
 
@@ -56,7 +71,7 @@ Cowork/settings.
 ## Quick start
 
 1. **Download** this repo (green `Code` button → `Download ZIP`, then extract).
-   Or `git clone https://github.com/radelqui/claude-desktop-multi`.
+   Or `git clone https://github.com/sypnose-cloud/claude-desktop-multi`.
 2. Double-click **`INSTALL.cmd`**. It asks for Administrator (needed once, to
    read the protected `WindowsApps` folder) and sets up **2 extra instances**.
 3. On your Desktop you'll now have **`Claude 2`** and **`Claude 3`** shortcuts.
@@ -130,8 +145,10 @@ Your normal install and its data (`%APPDATA%\Claude`) are never modified.
   across version bumps).
 - `robocopy /MIR` mirrors `…\app` into `C:\ClaudePortable`.
 - Each shortcut runs `C:\ClaudePortable\Claude.exe --user-data-dir="%APPDATA%\Claude-InstanceN"`.
-- Electron stores **all** per-instance state (auth tokens included) under that
-  data dir, so instances are fully independent.
+- Electron stores the per-instance state (auth tokens included) under that data
+  dir, so each instance's sign-in, chats and settings are independent.
+- Claude Code's own config folder (`%USERPROFILE%\.claude`) is **not** redirected:
+  instances created by the script share it (see #1).
 
 ---
 
@@ -142,6 +159,12 @@ Your normal install and its data (`%APPDATA%\Claude`) are never modified.
   there.
 - Re-run after each Claude update to keep the portable copy current.
 - RAM: each instance is a full Electron app. Don't open more than you need.
+- **Package detection looks for an older package name.** If Claude Desktop came
+  from the Microsoft Store as `AnthropicPBC.Claude`, `install.ps1` may not find the
+  right package (see #3).
+- **Some features may behave differently in the portable copy.** Anything that
+  relies on the app's MSIX package identity can fail outside `WindowsApps`; one
+  report is `device_commit_files` failing in connected-folder subfolders (see #4).
 - Not affiliated with Anthropic. Use at your own discretion.
 
 ---
